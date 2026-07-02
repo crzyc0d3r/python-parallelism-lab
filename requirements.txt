@@ -1,0 +1,3 @@
+# Standard library only — nothing to install.
+# Python 3.9+ for the first four benchmarks; 3.14+ to run the
+# subinterpreter benchmark (it is skipped gracefully otherwise).
