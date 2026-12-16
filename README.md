@@ -1,4 +1,4 @@
-# python-parallelism-lab
+# Four approaches to concurrency in Python
 
 A single-file benchmark that puts Python's four routes to concurrency — **threads, multiprocessing, asyncio coroutines, and subinterpreters** — side by side on the same CPU-bound task, so you can see (not just read) which ones deliver real parallelism.
 
@@ -44,16 +44,7 @@ Tune the workload in `workload.py` (`LIMIT`, `N_TASKS`) if the run is too fast o
 
 ## Decision guide
 
-```mermaid
-flowchart TD
-    A[What is the bottleneck?] -->|I/O bound| B{How much concurrency?}
-    B -->|a handful of tasks,<br/>shared memory helps| T[Threads]
-    B -->|thousands of<br/>connections| C[Asyncio coroutines]
-    A -->|CPU bound| D{Isolation vs overhead}
-    D -->|need fault isolation,<br/>overhead acceptable| P[Multiprocessing]
-    D -->|lighter weight,<br/>Python 3.14+, experimental| S[Subinterpreters]
-    A -->|CPU bound on a<br/>free-threaded build| T
-```
+![Four approaches to concurrency in Python · Architecture and data flow](docs/architecture.svg)
 
 ## Related reading
 
